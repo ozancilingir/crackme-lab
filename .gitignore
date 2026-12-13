@@ -1,0 +1,7 @@
+solutions/
+.build-tmp/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

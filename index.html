@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrackMe Lab · Reverse Engineering Training Lab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⟨/⟩</span>
+      <div>
+        <h1>CrackMe Lab</h1>
+        <p>Kademeli Tersine Mühendislik Eğitim Laboratuvarı</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="levels" role="tab">Seviyeler</button>
+      <button class="tab" data-tab="ghidra" role="tab">Ghidra Başlangıç &amp; Cheat Sheet</button>
+      <button class="tab" data-tab="about" role="tab">Kurulum</button>
+    </nav>
+    <div class="header-actions"><div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></div><a class="btn primary small" href="./challenges/crackme-lab-all-levels.zip" download data-i18n="downloadAll">Download All Levels (.zip)</a></div>
+  </header>
+
+  <main>
+    <!-- SEVİYELER -->
+    <section id="tab-levels" class="tab-panel active">
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>İlerleme</span>
+          <span id="progress-text">0 / 8</span>
+        </div>
+        <div class="progress-steps" id="progress-steps"></div>
+      </div>
+      <div class="grid" id="level-grid"></div>
+      <div class="completion-bar" id="completion-bar">
+        <div class="completion-progress"><div class="completion-copy"><span data-i18n="completion">Completion</span><strong id="completion-count">0 / 20</strong></div><div class="completion-track"><span id="completion-fill"></span></div></div>
+        <nav class="pagination" aria-label="Level pages"><button id="page-prev" class="btn ghost small">Prev</button><div id="page-numbers"></div><button id="page-next" class="btn ghost small">Next</button></nav>
+        <button id="claim-certificate" class="btn ghost small" disabled data-i18n="claim">Claim Certificate</button>
+      </div>
+      <div class="footer-actions">
+        <button class="btn ghost small" id="reset-progress">İlerlemeyi sıfırla</button>
+        <span class="muted" id="build-info"></span>
+      </div>
+    </section>
+
+    <!-- GHIDRA -->
+    <section id="tab-ghidra" class="tab-panel">
+      <div class="doc">
+        <h2>Windows'ta Sıfırdan Ghidra Başlangıç Rehberi</h2>
+        <p class="lead">Ghidra, NSA tarafından geliştirilen ücretsiz ve açık kaynaklı bir tersine mühendislik aracıdır. Derlenmiş bir <code>.exe</code> dosyasını hem Assembly komutlarına hem de okunabilir C benzeri sözde koda (Decompile) çevirir. Daha önce hiç açmadıysan aşağıdaki 7 adımı sırayla takip et.</p>
+
+        <div class="step-list">
+          <div class="step-card">
+            <h3><span class="step-num">0</span> Windows'ta Ghidra'yı İndirme ve Başlatma</h3>
+            <ol>
+              <li>Bilgisayarında <b>Java JDK 21+ (64-bit)</b> kurulu olmalı. Başlat menüsünden PowerShell veya CMD açıp <code>java -version</code> yazarak kontrol et.</li>
+              <li>Ghidra'nın resmi ZIP arşivini indir ve boşluk/Türkçe karakter içermeyen bir klasöre (ör. <code>C:\Tools\ghidra</code>) çıkart. Kurulum sihirbazı yoktur.</li>
+              <li>Klasörün içindeki <code>ghidraRun.bat</code> dosyasına çift tıkla. İlk açılışta siyah bir komut penceresi açılır; eğer JDK klasörünü sorarsa Java'nın kurulu olduğu dizini (ör. <code>C:\Program Files\Eclipse Adoptium\jdk-...</code>) seçip Enter'a bas.</li>
+              <li>Kullanıcı sözleşmesini onaylayıp yardım pencerelerini kapattığında karşında gri ve boş görünen küçük <b>Ghidra: NO ACTIVE PROJECT</b> penceresi kalır. Her şey buradan başlar.</li>
+            </ol>
+          </div>
+
+          <div class="step-card">
+            <h3><span class="step-num">1</span> Yeni Proje Açma</h3>
+            <ol>
+              <li>Ghidra ana penceresinde üst menüden <span class="mpath">File → New Project…</span> seç (<kbd>Ctrl</kbd>+<kbd>N</kbd>).</li>
+              <li><b>Select Project Type</b> ekranında <b>Non-Shared Project</b> seçili kalsın → <b>Next &gt;</b> butonuna tıkla.</li>
+              <li><b>Select Project Location</b> ekranında:
+                <ul>
+                  <li><b>Project Directory:</b> Sağdaki <code>…</code> butonuna basıp çalışma dosyalarının kaydedileceği boş bir klasör seç (ör. Masaüstünde <code>GhidraProjelerim</code>).</li>
+                  <li><b>Project Name:</b> <code>CrackMeLab</code> yaz.</li>
+                </ul>
+              </li>
+              <li><b>Finish</b> butonuna tıkla. Artık pencerede <code>CrackMeLab</code> klasörünü göreceksin (tüm 8 seviyeyi bu tek projenin içine ekleyebilirsin).</li>
+            </ol>
+          </div>
+
+          <div class="step-card">
+            <h3><span class="step-num">2</span> <code>.exe</code> Dosyasını İçe Aktarma (Import)</h3>
+            <ol>
+              <li>Proje penceresinde üst menüden <span class="mpath">File → Import File…</span> seç (kısayol: <kbd>I</kbd>) ya da Windows Dosya Gezgini'nden <code>challenges\level1.exe</code> dosyasını doğrudan proje klasörünün üstüne sürükleyip bırak.</li>
+              <li>Açılan <b>Import (.../level1.exe)</b> penceresinde Ghidra dosya türünü otomatik tanır:
+                <ul>
+                  <li><b>Format:</b> <code>Portable Executable (PE)</code></li>
+                  <li><b>Language:</b> <code>x86:LE:64:default (gcc)</code></li>
+                </ul>
+              </li>
+              <li>Hiçbir ayarı değiştirmeden <b>OK</b> butonuna bas.</li>
+              <li>İçe aktarma bitince açılan <b>Import Results Summary</b> özet penceresini de <b>OK</b> diyerek kapat.</li>
+            </ol>
+          </div>
+
+          <div class="step-card">
+            <h3><span class="step-num">3</span> CodeBrowser'ı Açma ve Auto Analyze Onayı</h3>
+            <ol>
+              <li>Proje listesindeki <code>level1.exe</code> dosyasına <b>çift tıkla</b> (veya dosyayı seçip üst araç çubuğundaki yeşil ejderha simgeli <b>CodeBrowser</b> butonuna bas).</li>
+              <li>Esas çalışma ekranı olan <b>CodeBrowser</b> açılır ve hemen önünde şu soru belirir:<br />
+                <i>"level1.exe has not been analyzed. Would you like to analyze it now?"</i> → <b>Yes</b> butonuna tıkla.</li>
+              <li>Açılan <b>Analysis Options for 'level1.exe'</b> penceresinde varsayılan analiz seçeneklerine dokunmadan sağ alttaki <b>Analyze</b> butonuna tıkla.</li>
+              <li>Pencerenin <b>sağ alt köşesindeki ilerleme çubuğunu</b> izle; birkaç saniye içinde yüzdelik sayım durduğunda analiz tamamlanmıştır.</li>
+            </ol>
+            <div class="step-tip">
+              <b>Yanlışlıkla "No" dediysen:</b> CodeBrowser üst menüsünden <span class="mpath">Analysis → Auto Analyze 'level1.exe'…</span> seç (<kbd>A</kbd>) ve <b>Analyze</b>'a tıkla. Windows Defender ile ilgili zararsız bir PDB/sembol uyarısı çıkarsa kapatabilirsin.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <h3><span class="step-num">4</span> Symbol Tree Üzerinden <code>main</code> Fonksiyonunu Bulma</h3>
+            <ol>
+              <li>CodeBrowser'ın <b>sol tarafındaki</b> <b>Symbol Tree</b> paneline bak. (Eğer görünmüyorsa üst menüden <span class="mpath">Window → Symbol Tree</span> ile aç.)</li>
+              <li>Ağaç listesindeki <b>Functions</b> klasörünün solundaki küçük oka (<code>▸</code>) tıklayarak genişlet.</li>
+              <li>Symbol Tree panelinin hemen altındaki <b>Filter</b> kutusuna <code>main</code> yaz.</li>
+              <li>Listede çıkan <code>main</code> fonksiyonuna <b>tek tıkla</b> (dikkat: <code>__main</code> veya <code>__tmainCRTStartup</code> başlangıç hazırlık fonksiyonlarıdır; senin aradığın doğrudan <code>main</code>).</li>
+            </ol>
+            <div class="step-tip">
+              <b>Seviye 7 ve 8 gibi "stripped" dosyalarda <code>main</code> adı silinmiştir!</b> Fonksiyonlar <code>FUN_140001...</code> diye görünür. Bu durumda hemen aşağıdaki <b>Adım 6 (Defined Strings)</b> yöntemini kullanarak ekrana yazdırılan metinden <code>main</code>'e ulaş.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <h3><span class="step-num">5</span> Decompile Penceresini Okuma</h3>
+            <p style="margin:0 0 8px"><code>main</code>'e tıkladığında ekranın <b>ortasındaki Listing</b> penceresi Assembly komutlarını, <b>sağındaki Decompile: main</b> penceresi ise Ghidra'nın ürettiği C benzeri kodu gösterir. (Kapalıysa: <span class="mpath">Window → Decompiler</span> veya <kbd>Ctrl</kbd>+<kbd>E</kbd>.)</p>
+            <ul>
+              <li><b>Eşzamanlı takip:</b> Decompile penceresinde herhangi bir C satırına tıklarsan, ortadaki Listing penceresi o satırın tam Assembly karşılığını otomatik vurgular.</li>
+              <li><b>Değişken isimlerini anlama:</b> Orijinal değişken isimleri derlemede kaybolduğu için Ghidra otomatik isim verir:
+                <ul>
+                  <li><code>local_88</code>, <code>local_c</code> → fonksiyon içindeki yerel değişkenler / diziler (stack üzerinde)</li>
+                  <li><code>param_1</code>, <code>param_2</code> → fonksiyona dışarıdan gelen 1. ve 2. parametreler</li>
+                  <li><code>iVar1</code>, <code>sVar2</code>, <code>uVar3</code> → geçici dönüş değerleri (<code>int</code>, <code>size_t</code>, <code>uint</code>)</li>
+                  <li><code>DAT_140013000</code> → bellekteki global bir veri / dizi (çift tıklarsan Listing'de baytlarını görürsün)</li>
+                </ul>
+              </li>
+              <li><b>Yeniden adlandırarak okunur yap (<kbd>L</kbd>):</b> Örneğin <code>fgets</code> veya okuma fonksiyonuna giden <code>local_88</code>'in kullanıcı girdisi olduğunu anladığında üstüne tıkla, <kbd>L</kbd> tuşuna bas ve adını <code>kullanici_girdisi</code> yap. Tüm fonksiyon bir anda netleşir.</li>
+              <li><b>Fonksiyonların içine gir ve geri dön:</b> <code>main</code> içindeki başka bir fonksiyon çağrısına <b>çift tıklayarak</b> içine gir; <kbd>Alt</kbd>+<kbd>←</kbd> ile az önceki yerine geri dön.</li>
+              <li><b>Sayıları karaktere çevir:</b> Kodda <code>0x5a</code> veya <code>0x65</code> gibi sabit sayılar gördüğünde üstüne <b>sağ tıkla → Convert → Char</b> (veya Decimal / Hex) seçerek okunabilir hâle getir.</li>
+            </ul>
+          </div>
+
+          <div class="step-card">
+            <h3><span class="step-num">6</span> Defined Strings Penceresini Açma ve XREF ile Koda Atlama</h3>
+            <ol>
+              <li>CodeBrowser üst menüsünden <span class="mpath">Window → Defined Strings</span> seç.</li>
+              <li>Açılan tabloda programın içindeki tüm sabit metinler listelenir. Alttaki <b>Filter</b> kutusuna program çalışırken ekranda gördüğün bir kelimeyi yaz (ör. <code>Şifreyi</code>, <code>TEBRİKLER</code> veya <code>FLAG</code>).</li>
+              <li>Tablodaki satıra <b>tıkla</b>: ortadaki <b>Listing</b> penceresi o metnin bellekte durduğu adrese gider.</li>
+              <li>Listing penceresinde o metin satırının sağ tarafındaki <code>XREF[1]: main:140001... (*)</code> (veya <code>FUN_140001...</code>) yazan <b>çapraz referans (XREF)</b> bağlantısına <b>çift tıkla</b>.</li>
+              <li>Alternatif olarak metnin üstüne sağ tıklayıp <span class="mpath">References → Show References to Address</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>) seçebilirsin. Ghidra seni anında o metni kullanan fonksiyona götürür!</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:18px">
+          <b>Seviye 6 İpucu — Yamalı (Patched) <code>.exe</code> Dosyasını Kaydetme:</b> Listing'de bir komuta sağ tıklayıp <span class="mpath">Patch Instruction</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>) ile değiştirdikten sonra yeni <code>.exe</code> üretmek için <span class="mpath">File → Export Program…</span> (<kbd>O</kbd>) menüsünü aç, <b>Format</b> kısmını mutlaka <b>Original File</b> seç ve farklı bir isimle (ör. <code>level6_patched.exe</code>) dışa aktar.
+        </div>
+
+        <h2>Kısayollar</h2>
+        <table class="tbl">
+          <thead><tr><th>Tuş</th><th>İşlev</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>L</kbd></td><td>Seçili fonksiyon / değişken / etiketi yeniden adlandır</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Değişkenin veri tipini değiştir (ör. <code>char[32]</code>)</td></tr>
+            <tr><td><kbd>G</kbd></td><td>Adrese / sembole git</td></tr>
+            <tr><td><kbd>;</kbd></td><td>Yorum ekle</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>Patch Instruction (komutu değiştir)</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Seçili öğeye yapılan referansları göster (XREF)</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>←</kbd></td><td>Önceki konuma geri dön</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Decompile penceresini öne getir</td></tr>
+            <tr><td>Sağ tık → <b>Convert</b></td><td>Sayıyı Char / Hex / Decimal olarak göster</td></tr>
+          </tbody>
+        </table>
+
+        <h2>En Sık Göreceğin x86-64 Assembly Komutları</h2>
+        <table class="tbl asm">
+          <thead><tr><th>Komut</th><th>Ne yapar?</th><th>Örnek</th><th>C karşılığı</th></tr></thead>
+          <tbody>
+            <tr><td><code>MOV</code></td><td>Değer kopyalar (taşır)</td><td><code>MOV EAX, 0x5</code></td><td><code>eax = 5;</code></td></tr>
+            <tr><td><code>LEA</code></td><td>Adres hesaplar (değeri okumaz)</td><td><code>LEA RCX, [RBP-0x90]</code></td><td><code>rcx = &amp;buffer;</code></td></tr>
+            <tr><td><code>CMP</code></td><td>İki değeri karşılaştırır (çıkarma yapar, sonucu saklamaz; bayrakları ayarlar)</td><td><code>CMP EAX, 0x1b</code></td><td><code>if (eax == 27)</code> öncesi</td></tr>
+            <tr><td><code>TEST</code></td><td>Bitsel AND yapar, sadece bayrakları ayarlar. Genelde sıfır kontrolü</td><td><code>TEST EAX, EAX</code></td><td><code>if (eax == 0)</code> öncesi</td></tr>
+            <tr><td><code>JE</code> / <code>JZ</code></td><td>Eşitse (ZF=1) atla</td><td><code>JZ LAB_1400017a0</code></td><td><code>if (a == b) goto …</code></td></tr>
+            <tr><td><code>JNE</code> / <code>JNZ</code></td><td>Eşit değilse (ZF=0) atla</td><td><code>JNZ LAB_1400017a0</code></td><td><code>if (a != b) goto …</code></td></tr>
+            <tr><td><code>JMP</code></td><td>Koşulsuz atla</td><td><code>JMP LAB_1400017b5</code></td><td><code>goto …</code></td></tr>
+            <tr><td><code>JG / JL / JA / JB</code></td><td>Büyük / küçükse atla (işaretli / işaretsiz)</td><td><code>JLE LAB_…</code></td><td><code>if (i &lt;= n)</code></td></tr>
+            <tr><td><code>CALL</code></td><td>Fonksiyon çağırır; dönüş adresini yığına koyar</td><td><code>CALL strcmp</code></td><td><code>strcmp(a, b);</code></td></tr>
+            <tr><td><code>RET</code></td><td>Fonksiyondan döner (dönüş değeri <code>EAX/RAX</code>'te)</td><td><code>RET</code></td><td><code>return eax;</code></td></tr>
+            <tr><td><code>XOR</code></td><td>Bitsel özel veya. <code>XOR EAX,EAX</code> = sıfırlama</td><td><code>XOR EAX, 0x5a</code></td><td><code>c ^ 0x5a</code></td></tr>
+            <tr><td><code>ADD / SUB</code></td><td>Toplama / çıkarma</td><td><code>ADD EAX, 0x7</code></td><td><code>eax += 7;</code></td></tr>
+            <tr><td><code>IMUL / IDIV</code></td><td>İşaretli çarpma / bölme (kalan <code>EDX</code>'te)</td><td><code>IDIV ECX</code></td><td><code>a / b</code>, <code>a % b</code></td></tr>
+            <tr><td><code>SHL / SHR / ROL / ROR</code></td><td>Bit kaydırma / döndürme</td><td><code>ROL AL, 3</code></td><td><code>(v&lt;&lt;3)|(v&gt;&gt;5)</code></td></tr>
+            <tr><td><code>PUSH / POP</code></td><td>Yığına değer koy / al</td><td><code>PUSH RBP</code></td><td>fonksiyon girişi</td></tr>
+            <tr><td><code>NOP</code></td><td>Hiçbir şey yapmaz (0x90). Patch'te komut silmek için kullanılır</td><td><code>NOP</code></td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <b>Windows x64 çağrı kuralı:</b> Fonksiyonun ilk 4 argümanı sırasıyla <code>RCX</code>, <code>RDX</code>, <code>R8</code>, <code>R9</code> yazmaçlarında gider; dönüş değeri <code>RAX</code>'te gelir.
+          Yani <code>CALL strcmp</code> öncesinde <code>RCX</code> ve <code>RDX</code>'e ne yüklendiğine bakarsan neyin neyle karşılaştırıldığını görürsün. (Linux'ta: <code>RDI</code>, <code>RSI</code>, <code>RDX</code>, <code>RCX</code>…)
+        </div>
+
+        <h3>Klasik desen: şifre kontrolü</h3>
+<pre class="code"><code>CALL   strcmp            ; RCX = girdi, RDX = beklenen metin
+TEST   EAX, EAX          ; sonuç 0 mı?
+JNZ    LAB_hatali        ; 0 değilse (eşit değil) → "Hatalı şifre"
+LEA    RCX, [s_TEBRIKLER]
+CALL   printf            ; eşitse → "Tebrikler"</code></pre>
+        <p>Patch mantığı: <code>JNZ</code>'yi <code>JZ</code>'ye çevirirsen (bayt <code>75</code> → <code>74</code>) program tam tersini yapar; yanlış şifreyle "Tebrikler" der.</p>
+
+        <h2>Temel Terimler Sözlüğü</h2>
+        <dl class="glossary">
+          <dt>Tersine Mühendislik (RE)</dt><dd>Kaynak koduna sahip olmadan bir programın nasıl çalıştığını analiz etme.</dd>
+          <dt>Binary / Executable</dt><dd>Derlenmiş, çalıştırılabilir dosya (Windows'ta <code>.exe</code>, PE formatı; Linux'ta ELF).</dd>
+          <dt>Disassembler</dt><dd>Makine kodunu Assembly komutlarına çeviren araç (Listing penceresi).</dd>
+          <dt>Decompiler</dt><dd>Assembly'den C benzeri yüksek seviyeli sözde kod üreten araç. Çıktı yaklaşık bir tahmindir, orijinal kod değildir.</dd>
+          <dt>Statik Analiz</dt><dd>Programı çalıştırmadan inceleme (Ghidra, strings).</dd>
+          <dt>Dinamik Analiz</dt><dd>Programı çalıştırarak, debugger ile adım adım izleme (x64dbg, gdb).</dd>
+          <dt>Debugger</dt><dd>Programı durdurup yazmaçları ve belleği incelemeye yarayan araç.</dd>
+          <dt>Yazmaç (Register)</dt><dd>İşlemcinin içindeki küçük, çok hızlı depolama alanları: <code>RAX, RBX, RCX, RDX, RSP, RBP, RIP</code>…</dd>
+          <dt>Yığın (Stack)</dt><dd>Yerel değişkenlerin ve dönüş adreslerinin tutulduğu bellek bölgesi. Ghidra'da <code>local_88</code> gibi isimler yığındaki değişkenlerdir.</dd>
+          <dt>Bayrak (Flag Register)</dt><dd><code>CMP/TEST</code> sonrası ayarlanan durum bitleri. <b>ZF</b> (Zero Flag) = sonuç sıfır mı?</dd>
+          <dt>Sembol (Symbol)</dt><dd>Fonksiyon ve değişken isimleri. Strip edilen binary'de silinir.</dd>
+          <dt>Strip</dt><dd>Sembolleri binary'den çıkarmak (<code>gcc -s</code>). Ghidra isimsiz fonksiyonlara <code>FUN_adres</code> der.</dd>
+          <dt>Import</dt><dd>Programın dış kütüphanelerden (DLL) çağırdığı fonksiyonlar. Strip sonrası bile isimleri görünür.</dd>
+          <dt>XREF (Çapraz Referans)</dt><dd>Bir adresi, metni veya fonksiyonu kullanan tüm yerlerin listesi.</dd>
+          <dt>Patch</dt><dd>Binary'deki baytları doğrudan değiştirerek davranışı değiştirmek.</dd>
+          <dt>Keygen</dt><dd>Doğrulama algoritmasını çözüp geçerli lisans anahtarı üreten program.</dd>
+          <dt>XOR</dt><dd>Bitsel özel veya. <code>A ^ K ^ K = A</code> olduğu için basit şifrelemede sık kullanılır.</dd>
+          <dt>Anti-Debug</dt><dd>Programın debugger altında çalıştığını tespit edip davranışını değiştirme teknikleri.</dd>
+          <dt>Honeypot (Bal Küpü)</dt><dd>Analisti yanıltmak için bırakılmış sahte veri veya kod yolu.</dd>
+          <dt>Little-endian</dt><dd>x86'da çok baytlı sayılar bellekte en düşük bayttan başlayarak saklanır: <code>0x12345678</code> → <code>78 56 34 12</code>.</dd>
+        </dl>
+
+        <h2>Önerilen Çalışma Akışı</h2>
+        <ol class="flow">
+          <li>Programı bir kez normal çalıştır, ne istediğini gör.</li>
+          <li><code>strings</code> ile metinlere hızlıca bak.</li>
+          <li>Ghidra'da içe aktar, analiz et, <code>main</code>'i bul.</li>
+          <li>Değişkenleri ve fonksiyonları anlamlı isimlerle yeniden adlandır (<kbd>L</kbd>).</li>
+          <li>Karşılaştırmanın (<code>strcmp</code>, <code>CMP</code>) ne ile yapıldığını bul.</li>
+          <li>Dönüşümü kâğıda / Python'a geçir ve tersine çevir.</li>
+          <li>Flag'i burada doğrula 🎉</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- KURULUM -->
+    <section id="tab-about" class="tab-panel">
+      <div class="doc">
+        <h2>Kurulum &amp; Kullanım</h2>
+        <table class="tbl">
+          <tbody>
+            <tr><td>Build (Windows)</td><td><code>build.cmd</code></td></tr>
+            <tr><td>Build (Linux/macOS)</td><td><code>./build.sh</code></td></tr>
+            <tr><td>Paneli başlat</td><td><code>start.cmd</code> veya <code>node server.mjs</code></td></tr>
+            <tr><td>Challenge dosyaları</td><td><code>challenges/level1.exe … level8.exe</code></td></tr>
+          </tbody>
+        </table>
+        <div class="callout warn">
+          <b>Spoiler uyarısı:</b> <code>solutions/</code> klasörü kaynak kodları, flag listesini ve çözüm rehberlerini içerir. Çözmeden önce açma!
+          Panelde flag'ler yalnızca SHA-256 hash olarak tutulur; girdiğin metin tarayıcıda hash'lenip karşılaştırılır.
+        </div>
+        <p class="setup-download"><a class="btn primary small" href="./challenges/crackme-lab-all-levels.zip" download data-i18n="downloadAll">Download All Levels (.zip)</a></p>
+        <h3>Gerekli / önerilen araçlar</h3>
+        <ul>
+          <li><b>GCC</b> (MinGW-w64 / TDM-GCC) — derleme için</li>
+          <li><b>Node.js</b> — build script'i ve yerel sunucu için</li>
+          <li><b>Ghidra</b> + <b>JDK 21+</b> — statik analiz için</li>
+          <li>(İsteğe bağlı) <b>x64dbg</b> — dinamik analiz, <b>HxD</b> — hex editör, <b>Python</b> — çözüm betikleri</li>
+        </ul>
+        <h3>Challenge çalıştırma</h3>
+<pre class="code"><code>cd challenges
+.\level1.exe
+strings level1.exe | findstr FLAG</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEVİYE DETAY -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Kapat">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="certificate-modal" aria-hidden="true"><div class="modal-backdrop" data-cert-close></div><div class="modal-box certificate-box" role="dialog" aria-modal="true"><button class="modal-close" data-cert-close aria-label="Close">✕</button><h2 data-i18n="certificate">Certificate</h2><label class="cert-label" for="cert-name" data-i18n="fullName">Full Name</label><input id="cert-name" class="cert-name" maxlength="80" autocomplete="name"><canvas id="certificate-canvas" width="1920" height="1357" aria-label="Certificate preview"></canvas><div class="cert-actions"><button id="certificate-download" class="btn primary" data-i18n="downloadCertificate">Download PNG</button><button id="certificate-print" class="btn ghost" data-i18n="printCertificate">Print / Save PDF</button></div></div></div>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

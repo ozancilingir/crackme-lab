@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-13T18:29:40.116Z",
+  "compiler": "gcc (tdm64-1) 10.3.0",
+  "platform": "win32-x64",
+  "hashAlgorithm": "SHA-256",
+  "levels": [
+    {
+      "id": 1,
+      "file": "challenges/level1.exe",
+      "stripped": false,
+      "sha256": "9c61b3061500996b16f7a0f9f991b0359f23fda1da666a3eb357e830d4544cb5"
+    },
+    {
+      "id": 2,
+      "file": "challenges/level2.exe",
+      "stripped": false,
+      "sha256": "0f2e4e4bc803640469a718793b011a553f31e3cab3df2f5b03c485857ac9af7b"
+    },
+    {
+      "id": 3,
+      "file": "challenges/level3.exe",
+      "stripped": false,
+      "sha256": "cb2a94d0e167d1d35aaea0e4ea31c78e537f5de3cf47c7e23270701cb6895658"
+    },
+    {
+      "id": 4,
+      "file": "challenges/level4.exe",
+      "stripped": false,
+      "sha256": "e689c55a431a8517e920f38214ff769b8688c0071736a79ae69e9ba0b441b078"
+    },
+    {
+      "id": 5,
+      "file": "challenges/level5.exe",
+      "stripped": false,
+      "sha256": "5f46aa9e381cc06c3f46bea8fdebe931b16cbb11dcbcb0e3c56519dec488a16d"
+    },
+    {
+      "id": 6,
+      "file": "challenges/level6.exe",
+      "stripped": false,
+      "sha256": "b7d4805b37b71d16a918630848c7ef68b0c2c088f483f892a5fc782d1d2d7e53"
+    },
+    {
+      "id": 7,
+      "file": "challenges/level7.exe",
+      "stripped": true,
+      "sha256": "b517c3b4f19e5bd8306f8d583d29e9fefbd3fa747e1643f32bee0700160fb0bb"
+    },
+    {
+      "id": 8,
+      "file": "challenges/level8.exe",
+      "stripped": true,
+      "sha256": "c246cfcfc8887742427031dc584b46c880ab4e3bbee6bf5f4cca13c17fe125d7"
+    },
+    {
+      "id": 9,
+      "file": "challenges/level9.exe",
+      "stripped": true,
+      "sha256": "a0aa07e56d6e2db6b70214f6e04dbd2f12a5a84359f89e86f59959458b951db7"
+    },
+    {
+      "id": 10,
+      "file": "challenges/level10.exe",
+      "stripped": true,
+      "sha256": "8ba66a14bf6a9dd7c972c866a4e52dc61e35390464168a64582c6fe58587d102"
+    },
+    {
+      "id": 11,
+      "file": "challenges/level11.exe",
+      "stripped": true,
+      "sha256": "d02b3d622ba954400da484ef571b2f96646de310e4f4a1b805cef5cad5e7aee6"
+    },
+    {
+      "id": 12,
+      "file": "challenges/level12.exe",
+      "stripped": true,
+      "sha256": "6cefe0991cb66212e05a0970fd00cfc75d74afc968bf99ad97c649118d0c5757"
+    },
+    {
+      "id": 13,
+      "file": "challenges/level13.exe",
+      "stripped": true,
+      "sha256": "30c4b25a3a401b132c86cd6b5ec7b82f8dc584d91b5cc76abc9bc208960c5797"
+    },
+    {
+      "id": 14,
+      "file": "challenges/level14.exe",
+      "stripped": true,
+      "sha256": "a09e4ce76129cbdf2262b70a8db0beeb02d3cbd489a487372c59d125f8f217a3"
+    },
+    {
+      "id": 15,
+      "file": "challenges/level15.exe",
+      "stripped": true,
+      "sha256": "ca77979cc5dc4da04a6de4c2c6b04747ba4ec62a31744df71189ff13f0e33fc1"
+    },
+    {
+      "id": 16,
+      "file": "challenges/level16.exe",
+      "stripped": true,
+      "sha256": "3649d76a1077c291dd9f1c8d274aad9c7f25003b9476161e14e618107cb31155"
+    },
+    {
+      "id": 17,
+      "file": "challenges/level17.exe",
+      "stripped": true,
+      "sha256": "2bc554e1a6b0df78983a461ed6ebba3603a9c12428bc804c22ce0fdcb7c32b9d"
+    },
+    {
+      "id": 18,
+      "file": "challenges/level18.exe",
+      "stripped": true,
+      "sha256": "d51b2d3f3e94586e9f0447f59ee52664516b5b9dd23dfd47ee60673ebcdf124f"
+    },
+    {
+      "id": 19,
+      "file": "challenges/level19.exe",
+      "stripped": true,
+      "sha256": "543669a1473930ab48380b4b771acc124456eec1efd9018bd1103c9910ae4d82"
+    },
+    {
+      "id": 20,
+      "file": "challenges/level20.exe",
+      "stripped": true,
+      "sha256": "ad3a3baf84499536dc6ee3d36c56f523531d293a5357a5f62381dfcd7a1c676b"
+    }
+  ]
+}
