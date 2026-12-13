@@ -1,5 +1,9 @@
 # CrackMe Lab
 
+[![Live Demo](https://img.shields.io/badge/demo-live-2f343d)](https://ozancilingir.github.io/crackme-lab/) [![Levels](https://img.shields.io/badge/levels-20-2f343d)](#levels) [![License](https://img.shields.io/badge/license-MIT-2f343d)](LICENSE) [![Languages](https://img.shields.io/badge/languages-EN%2FTR-2f343d)](#features)
+
+![CrackMe Lab main levels screen](docs/screenshot-main.png)
+
 CrackMe Lab is a browser-based, 20-level reverse-engineering practice lab for learning static analysis with Ghidra. The interface works as a static site and supports English and Turkish, with English selected by default.
 
 ## Features
@@ -42,6 +46,9 @@ https://ozancilingir.github.io/crackme-lab/
 
 ## Quick start with Ghidra
 
+![Ghidra guide and cheat sheet](docs/screenshot-guide.png)
+
+
 1. Install 64-bit Java JDK 21 or later.
 2. Download Ghidra from its official release page and extract it to a simple path such as `C:\Tools\ghidra`.
 3. Run `ghidraRun.bat`, create a non-shared project, and import a file from `challenges/`.
@@ -51,6 +58,10 @@ https://ozancilingir.github.io/crackme-lab/
 ## Download warning
 
 The included Windows executables are unsigned GCC builds. Windows Defender or SmartScreen may show an unrecognized-app or false-positive warning. These files are provided for a learning lab; review the source/build process and use an isolated environment if you are unsure.
+
+## Setup and usage
+
+![Setup and usage](docs/screenshot-setup.png)
 
 ## Build locally
 

@@ -372,7 +372,7 @@
     LEVELS = meta.levels.map((l) => {
       const c = cfg?.levels.find((x) => x.id === l.id) || {};
       const en = levelEnglish[l.id-1] || [];
-      return { ...l, title: lang === 'en' ? (l.titleEn || en[0]) : (l.titleTr || l.title), difficulty: lang === 'en' ? (l.difficultyEn || en[1]) : (l.difficultyTr || l.difficulty), scenario: lang === 'en' ? (l.scenarioEn || en[2]) : (l.scenarioTr || l.scenario), goal: lang === 'en' ? (l.goalEn || en[3]) : (l.goalTr || l.goal), hints: lang === 'en' ? (l.hintsEn || en[4]) : (l.hintsTr || l.hints), sha256: c.sha256, file: c.file || `./challenges/level${l.id}.exe`, stripped: c.stripped };
+      return { ...l, title: lang === 'en' ? (l.titleEn || en[0]) : (l.titleTr || l.title), difficulty: lang === 'en' ? (l.difficultyEn || en[1]) : (l.difficultyTr || l.difficulty), tag: lang === 'en' ? (l.tagEn || l.tag) : (l.tagTr || l.tag), scenario: lang === 'en' ? (l.scenarioEn || en[2]) : (l.scenarioTr || l.scenario), goal: lang === 'en' ? (l.goalEn || en[3]) : (l.goalTr || l.goal), hints: lang === 'en' ? (l.hintsEn || en[4]) : (l.hintsTr || l.hints), sha256: c.sha256, file: c.file || `./challenges/level${l.id}.exe`, stripped: c.stripped };
     });
     $('#build-info').textContent = cfg
       ? `Build: ${new Date(cfg.generatedAt).toLocaleString(lang === 'en' ? 'en-US' : 'tr-TR')} · ${cfg.compiler}`
@@ -410,16 +410,16 @@
       <div class="step-list">
         <div class="step-card"><h3><span class="step-num">0</span> Download and launch Ghidra</h3><ol>
           <li>Install 64-bit <b>Java JDK 21 or later</b>. Open PowerShell or Command Prompt and check with <code>java -version</code>.</li>
-          <li>Download Ghidra's official ZIP and extract it to a short path without spaces, such as <code>C:\Tools\ghidra</code>. There is no installer.</li>
+          <li>Download Ghidra's official ZIP and extract it to a short path without spaces, such as <code>C:\\Tools\\ghidra</code>. There is no installer.</li>
           <li>Double-click <code>ghidraRun.bat</code>. If prompted for the JDK directory, select your Java installation folder and press Enter.</li>
           <li>Accept the license and close the help windows. The <b>Ghidra: NO ACTIVE PROJECT</b> window is the starting point.</li>
         </ol></div>
         <div class="step-card"><h3><span class="step-num">1</span> Create a project</h3><ol>
           <li>Choose <span class="mpath">File → New Project…</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>).</li><li>Choose <b>Non-Shared Project</b>, then click <b>Next</b>.</li>
-          <li>Select an empty project directory and enter <code>CrackMeLab</code> as the project name.</li><li>Click <b>Finish</b>. You can keep all eight exercises in this project.</li>
+          <li>Select an empty project directory and enter <code>CrackMeLab</code> as the project name.</li><li>Click <b>Finish</b>. You can keep all 20 exercises in this project.</li>
         </ol></div>
         <div class="step-card"><h3><span class="step-num">2</span> Import an executable</h3><ol>
-          <li>Choose <span class="mpath">File → Import File…</span> (or press <kbd>I</kbd>) and select <code>challenges\level1.exe</code>. You can also drag the file into the project window.</li>
+          <li>Choose <span class="mpath">File → Import File…</span> (or press <kbd>I</kbd>) and select <code>challenges\\level1.exe</code>. You can also drag the file into the project window.</li>
           <li>Check that Ghidra detects <code>Portable Executable (PE)</code> and <code>x86:LE:64:default (gcc)</code>.</li><li>Click <b>OK</b>, then close the import summary with <b>OK</b>.</li>
         </ol></div>
         <div class="step-card"><h3><span class="step-num">3</span> Open CodeBrowser and analyze</h3><ol>
@@ -455,7 +455,7 @@ CALL   printf            ; equal -> success message</code></pre>
       </dl><h2>Suggested workflow</h2><ol class="flow"><li>Run the program once to understand what it asks for.</li><li>Inspect visible strings.</li><li>Import the file into Ghidra, analyze it, and locate the entry point.</li><li>Rename functions and variables as you understand them.</li><li>Trace the comparisons and transformations.</li><li>Write down the algorithm and reverse it.</li><li>Check your result in the level panel.</li></ol>`;
     $('#tab-about .doc').innerHTML = `
       <h2>Setup &amp; Usage</h2><table class="tbl"><tbody>
-        <tr><td>Build (Windows)</td><td><code>build.cmd</code></td></tr><tr><td>Build (Linux/macOS)</td><td><code>./build.sh</code></td></tr><tr><td>Run local preview server</td><td><code>start.cmd</code> or <code>node server.mjs</code></td></tr><tr><td>Challenge files</td><td><code>challenges/level1.exe</code> through <code>level8.exe</code></td></tr>
+        <tr><td>Build (Windows)</td><td><code>build.cmd</code></td></tr><tr><td>Build (Linux/macOS)</td><td><code>./build.sh</code></td></tr><tr><td>Run local preview server</td><td><code>start.cmd</code> or <code>node server.mjs</code></td></tr><tr><td>Challenge files</td><td><code>challenges/level1.exe</code> through <code>level20.exe</code></td></tr>
       </tbody></table>
       <p class="setup-download"><a class="btn primary small" href="./challenges/crackme-lab-all-levels.zip" download>Download All Levels (.zip)</a></p>
       <div class="callout warn"><b>Spoiler note:</b> Solution guides and original C source are shown in the panel after you solve a level, or choose to reveal its solution. Answers are checked in your browser using SHA-256 hashes; the text you enter is not sent to a server.</div>

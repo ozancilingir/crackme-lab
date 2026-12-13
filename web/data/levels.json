@@ -29,7 +29,8 @@
         "Derlenmiş programlar koddaki sabit metinleri genellikle olduğu gibi saklar.",
         "Terminalde `strings challenges\\level1.exe` komutunu dene ve FLAG ile başlayan satırları ara.",
         "Ghidra'da main fonksiyonunu aç: strcmp'e verilen ikinci argüman tam aradığın şey."
-      ]
+      ],
+      "tagEn": "strings · basic decompilation"
     },
     {
       "id": 2,
@@ -60,7 +61,8 @@
         "strings ile anlamsız kısa parçalar göreceksin; asıl önemli olan sıraları.",
         "main içinde strcmp'e giden tamponu dolduran fonksiyonu bul ve içine gir.",
         "strcat çağrılarını yukarıdan aşağı oku. Sondaki tek karakter atamalarının hex değerlerini ASCII'ye çevir (Ghidra: sağ tık → Convert → Char)."
-      ]
+      ],
+      "tagEn": "code reading · strcat"
     },
     {
       "id": 3,
@@ -91,7 +93,8 @@
         "strings çıktısında flag formatına benzeyen ama harfleri tuhaf bir metin var. İlk dört harfi FLAG ile kıyasla.",
         "Girdiyi dönüştüren fonksiyonda % 26 (0x1a) işlemi ve 'a' (0x61) / 'A' (0x41) sabitleri var.",
         "Program girdiyi ileri kaydırıyorsa, sen şifreli metni aynı miktarda geri kaydırmalısın. Harf olmayan karakterler değişmez."
-      ]
+      ],
+      "tagEn": "Caesar shift · loops"
     },
     {
       "id": 4,
@@ -122,7 +125,8 @@
         "Kontrol fonksiyonunda önce uzunluk kontrolü yapılıyor: kaç karakter gerektiğini not et.",
         "Döngü içinde her karakter sabit bir sayıyla XOR'lanıp global bir dizideki baytla karşılaştırılıyor.",
         "XOR kendi tersidir: diziyi Ghidra'dan kopyala (Copy Special → Byte String) ve her baytı aynı anahtarla XOR'la."
-      ]
+      ],
+      "tagEn": "XOR"
     },
     {
       "id": 5,
@@ -155,7 +159,8 @@
         "Seri numarası programın içinde hiçbir yerde hazır durmuyor; çalışma anında kullanıcı adından hesaplanıyor.",
         "sprintf'e verilen format metni (%04X-%04X) seri numarasının iki 16-bit parçadan oluştuğunu söylüyor. Bu iki değeri hesaplayan satırları bul.",
         "Döngü her karakteri (konum+1) ile çarpıp topluyor. Sonra bir XOR ve bir çarpma+toplama var. Formülü Python'da yeniden yaz."
-      ]
+      ],
+      "tagEn": "keygen · algorithm"
     },
     {
       "id": 6,
@@ -186,7 +191,8 @@
         "Şifreyi kırmaya çalışma; hash fonksiyonu tersine çevrilemez. Odaklanman gereken yer main'deki if.",
         "Kontrol fonksiyonunun dönüşünden hemen sonra gelen CMP ve koşullu atlamayı (Ghidra'da JZ/JNZ) bul.",
         "Atlama komutuna sağ tık → Patch Instruction ile mantığı tersine çevir, sonra File → Export Program → Original File ile kaydedip çalıştır."
-      ]
+      ],
+      "tagEn": "binary patching"
     },
     {
       "id": 7,
@@ -217,7 +223,8 @@
         "strings'te gördüğün ilk 'flag' ve 'şifre' tuzak olabilir. Programın bunları nasıl kullandığına ve sonrasında ne döndürdüğüne bak.",
         "İsimsiz binary'de main'i bulmak için Defined Strings penceresinde giriş metnini bul ve XREF ile kodu aç. Fonksiyonları L tuşuyla adlandır.",
         "Gerçek kontrolde i & 3 ifadesi 4 baytlık döngüsel bir XOR anahtarı demek. Anahtar dizisini ve beklenen diziyi dışarı aktar."
-      ]
+      ],
+      "tagEn": "stripped · honeypot"
     },
     {
       "id": 8,
@@ -248,7 +255,8 @@
         "Symbol Tree → Imports altında hata ayıklayıcıyı tespit eden Windows API'lerine bak ve referanslarını takip et.",
         "Debugger tespit edilirse anahtar değiştiriliyor. Statik analizde (Ghidra) kod çalışmadığı için gerçek anahtar main'deki ilk değerdir.",
         "Dönüşüm: XOR → konum (i) ekleme → 3 bit sola döndürme. Tersine çevirmek için işlemleri ters sırayla uygula: sağa döndür, i çıkar, XOR'la."
-      ]
+      ],
+      "tagEn": "anti-debug · transformation"
     },
     {
       "id": 9,
